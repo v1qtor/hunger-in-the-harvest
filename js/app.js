@@ -52,20 +52,29 @@ async function getDoc() {
   return refApi.getDoc();
 }
 
-document.querySelectorAll(".country-buttons button").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    document.querySelectorAll(".country-buttons button").forEach((b) => b.classList.remove("active"));
-    const doc = await getDoc().catch(() => null);
-    if (btn.hasAttribute("data-clear")) {
-      if (doc) await doc.clearAll();
-      return;
-    }
-    btn.classList.add("active");
-    if (!doc) return;
-    const field = await doc.getField("CountryName");
-    await field.selectValues([{ qText: btn.dataset.country }], false, false);
-  });
+// Each country button toggles; any mix of one to four countries can be on at once.
+const countryBtns = [...document.querySelectorAll(".country-buttons button[data-country]")];
+const clearBtn = document.querySelector(".country-buttons button[data-clear]");
+
+async function applyCountries() {
+  const picked = countryBtns.filter((b) => b.classList.contains("active")).map((b) => b.dataset.country);
+  countryBtns.forEach((b) => b.setAttribute("aria-pressed", b.classList.contains("active")));
+  const doc = await getDoc().catch(() => null);
+  if (!doc) return;
+  const field = await doc.getField("CountryName");
+  if (picked.length) await field.selectValues(picked.map((c) => ({ qText: c })), false, false);
+  else await field.clear();
+}
+
+countryBtns.forEach((btn) => btn.addEventListener("click", () => {
+  btn.classList.toggle("active");
+  applyCountries();
+}));
+clearBtn.addEventListener("click", () => {
+  countryBtns.forEach((b) => b.classList.remove("active"));
+  applyCountries();
 });
+countryBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
 
 // ---- 3. Reading aids -----------------------------------------------------------------
 const bar = document.getElementById("progress-bar");
