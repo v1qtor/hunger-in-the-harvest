@@ -49,7 +49,13 @@ module.exports = async (req, res) => {
     const body = await r.json().catch(() => ({}));
     if (!r.ok || !body.access_token) {
       console.error("Qlik token request failed", r.status, body.errors || body.error || body);
-      return res.status(502).json({ error: "Qlik did not issue a token." });
+      const e = (body.errors && body.errors[0]) || {};
+      return res.status(502).json({
+        error: "Qlik did not issue a token.",
+        qlikStatus: r.status,
+        qlik: e.title || e.code || body.error_description || body.error || null,
+        detail: e.detail || null
+      });
     }
     cache = { token: body.access_token, expires: Date.now() + (body.expires_in || 3600) * 1000 };
     return res.status(200).json({ accessToken: cache.token, clientId: QLIK_M2M_CLIENT_ID });
