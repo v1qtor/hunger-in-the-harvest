@@ -31,6 +31,12 @@ function startLive() {
   liveStatus.textContent = m2m
     ? "Loading the live charts from Qlik Cloud…"
     : "Connecting to Qlik Cloud. Sign in when Qlik asks; the charts appear below.";
+  // Every reader is the same view-only Qlik user in "m2m" mode. A per-tab identity gives each
+  // reader their own engine session, so one reader's filters never show up for another.
+  if (m2m && !sessionStorage.getItem("qlikIdentity")) {
+    sessionStorage.setItem("qlikIdentity", "reader-" + Math.random().toString(36).slice(2, 10));
+  }
+  const identity = m2m ? sessionStorage.getItem("qlikIdentity") : null;
   live.querySelectorAll(".viz[data-chart], .viz[data-ui]").forEach((slot) => {
     if (slot.querySelector("qlik-embed")) return;
     const key = slot.dataset.chart;
@@ -39,9 +45,12 @@ function startLive() {
       ui: slot.dataset.ui || "analytics/chart",
       "app-id": cfg.appId,
       "object-id": key ? cfg.objects[key] : null,
-      theme: cfg.theme
+      theme: cfg.theme,
+      identity
     }));
   });
+  // The status line only matters while loading or signing in.
+  if (m2m) setTimeout(() => { liveStatus.textContent = ""; }, 4000);
 }
 liveBtn.addEventListener("click", startLive);
 
