@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Hunger in the Harvest – East Africa grows food it never eats</title>
+    <meta name="description" content="Tanzania lost 7.23 million tonnes of maize after the harvest in 2015–2023; Kenya imported 7.33 million. A data story on where East Africa's food leaks away." />
+    <meta property="og:title" content="The Hunger in the Harvest" />
+    <meta property="og:description" content="East Africa grows food it never eats. Where the harvest leaks: in the field, in the store and at the border." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" />
+    <link rel="stylesheet" href="css/styles.css?v=5" />
+    <!-- All Qlik settings (tenant, OAuth client, app-id, object-ids) live in this one file -->
+    <script src="js/config.js?v=5"></script>
+  </head>
+
+  <body>
+    <div class="progress"><span id="progress-bar"></span></div>
+    <nav class="chapters" aria-label="Chapters">
+      <a href="#top" class="brand">The Hunger in the Harvest</a>
+      <ul>
+        <li><a href="#hunger">Hunger</a></li>
+        <li><a href="#border">The border</a></li>
+        <li><a href="#store">The store</a></li>
+        <li><a href="#field">The field</a></li>
+        <li><a href="#action">What now</a></li>
+        <li><a href="#explore">Explore</a></li>
+      </ul>
+    </nav>
+
+    <!-- ================================================================== HERO -->
+    <header class="hero" id="top">
+      <p class="kicker">Data story · East Africa · 2000–2024</p>
+      <h1>East Africa grows food<br />it never eats</h1>
+
+      <div class="hook">
+        <div class="hook-pair">
+          <div><span class="hook-num tz">7.23</span><span class="hook-unit">Mt</span>
+            <p>maize <b>lost after the harvest</b> in Tanzania, 2015–2023</p></div>
+          <div class="hook-vs">vs</div>
+          <div><span class="hook-num ke">7.33</span><span class="hook-unit">Mt</span>
+            <p>maize <b>imported</b> by Kenya, next door, over the same nine years</p></div>
+        </div>
+        <p class="standfirst">
+          One neighbour lets almost as much maize spoil as the other buys in. Harvests in Ethiopia, Kenya,
+          Tanzania and Uganda are bigger than in 2000, yet hunger is rising again. The food is there.
+          It leaks away: in the field, in the store and at the border.
+        </p>
+      </div>
+      <p class="byline">By Victor Chukwuma · Data: FAOSTAT · Dashboard: Qlik Cloud</p>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="num" data-count="99" data-decimals="0">99</span><span class="unit">%</span>
+          <p>Tanzania's post-harvest maize losses as a share of Kenya's maize imports, 2015–2023</p></div>
+        <div class="stat"><span class="num" data-count="69.5" data-decimals="1">69.5</span><span class="unit">M</span>
+          <p>people undernourished in the four countries today</p></div>
+        <div class="stat"><span class="num" data-count="5.71" data-decimals="2">5.71</span><span class="unit">Mt</span>
+          <p>of food lost after the harvest in 2023, across 13 crops</p></div>
+      </div>
+      <a class="scroll-cue" href="#hunger">Read the story ↓</a>
+    </header>
+
+    <main>
+      <!-- ============================================================ 1. HUNGER -->
+      <section class="chapter" id="hunger">
+        <p class="chapter-no">01 · The context</p>
+        <h2>Hunger is back</h2>
+        <div class="prose">
+          <p>
+            For a decade the trend looked good. Between 2001 and the mid-2010s, hunger fell in Ethiopia and held
+            steady in Kenya and Tanzania. Then the curves turned. Kenya now counts about
+            <strong>20 million</strong> undernourished people, twice as many as in 2001. Uganda doubled too, and
+            Ethiopia is back above 26 million.
+          </p>
+        </div>
+        <figure class="viz-card wide">
+          <figcaption>
+            <span class="fig-title">Undernourished people per country, millions</span>
+            <span class="fig-hint">Hover for the exact numbers</span>
+          </figcaption>
+          <div class="chart" data-static="hunger"></div>
+          <p class="source">Source: FAOSTAT Suite of Food Security Indicators. Three-year averages, shown on the middle year.</p>
+        </figure>
+      </section>
+
+      <!-- ============================================================ 2. BORDER -->
+      <section class="chapter" id="border">
+        <p class="chapter-no">02 · The leak next door</p>
+        <h2>The border: lost on one side, bought on the other</h2>
+        <div class="prose">
+          <p>
+            Between 2015 and 2023 Tanzania lost <strong>7.23 million tonnes</strong> of maize between harvest and
+            market. Over the same years Kenya imported <strong>7.33 million tonnes</strong>. Year by year the two
+            lines cross and recross; over nine years they almost meet.
+          </p>
+          <p>
+            This does not mean every lost tonne could have reached a Kenyan market. Some of it is spoiled, some is
+            far from the border, and Kenya buys from more than one country. It does show the scale: the region's
+            maize gap is about the same size as the maize it throws away.
+          </p>
+        </div>
+        <figure class="viz-card wide">
+          <figcaption><span class="fig-title">Maize lost in Tanzania vs maize imported by Kenya, tonnes per year</span>
+            <span class="fig-hint">Shaded: the nine years behind the 99%</span></figcaption>
+          <div class="chart" data-static="maize"></div>
+          <p class="source">Source: FAOSTAT Food Balances, 2010–2023. Losses = between harvest and retail (FAO estimates).</p>
+        </figure>
+
+        <div class="prose">
+          <p>
+            Maize is not the only crop where one country's loss sits next to another's import bill. Kenya buys in
+            42% of its sorghum while Tanzania loses 12% of its own. Ethiopia, Kenya and Uganda import most of their
+            rice; Tanzania grows almost all of its own.
+          </p>
+        </div>
+        <figure class="viz-card wide">
+          <figcaption><span class="fig-title">Lost after harvest vs imported, % of each country's supply</span>
+            <span class="fig-hint"><i class="key loss"></i>loss ≥ 7% / ≥ 10% &nbsp; <i class="key imp"></i>imports ≥ 15% / ≥ 30%</span></figcaption>
+          <div class="chart table-chart" data-static="corridors"></div>
+          <p class="source">Source: FAOSTAT Food Balances, 2010–2023 totals. Six of the 13 crops in the dashboard's trade-corridor matrix.</p>
+        </figure>
+      </section>
+
+      <!-- ============================================================= 3. STORE -->
+      <section class="chapter" id="store">
+        <p class="chapter-no">03 · The first leak</p>
+        <h2>The store: food lost after the harvest</h2>
+        <div class="prose">
+          <p>
+            Grain rots in damp stores, bananas bruise on the back of a truck and tomatoes spoil before they reach a
+            buyer. In 2023 the four countries lost <strong>5.71 million tonnes</strong> of food this way.
+            Almost half of it, <strong>2.77 million tonnes</strong>, was lost in Tanzania, led by maize and bananas.
+          </p>
+          <aside class="pullquote">
+            The calories lost in that single year could cover the energy needs of about
+            <strong>14 million people</strong><sup>1</sup>, in a region where 70 million go hungry.
+          </aside>
+        </div>
+        <figure class="viz-card wide">
+          <figcaption><span class="fig-title">Tonnes lost after the harvest per crop, 2023</span>
+            <span class="fig-hint"><i class="key" style="background:#C98B2B"></i>Tanzania &nbsp; <i class="key" style="background:#B9B2A3"></i>Ethiopia, Kenya, Uganda</span></figcaption>
+          <div class="chart" data-static="store"></div>
+          <p class="source">Source: FAOSTAT Food Balances, 2023.</p>
+        </figure>
+        <p class="note"><sup>1</sup> Calorie equivalent = losses × kcal per tonne of each crop ÷ 2,100 kcal per person per
+          day. An illustration of scale, not a claim that this food could be redistributed.</p>
+      </section>
+
+      <!-- ============================================================= 4. FIELD -->
+      <section class="chapter" id="field">
+        <p class="chapter-no">04 · The third leak</p>
+        <h2>The field: fertilizer that does not become food</h2>
+        <div class="prose">
+          <p>
+            Ethiopia more than tripled its nitrogen use per hectare and doubled its maize yield. Kenya and Tanzania
+            used more fertilizer too, but their maize yields did not move. Uganda uses almost none. More input alone
+            is not the answer: seed, advice and where the fertilizer lands matter as much.
+          </p>
+        </div>
+        <div class="grid-2">
+          <figure class="viz-card">
+            <figcaption><span class="fig-title">Nitrogen per hectare of cropland, kg</span>
+              <span class="fig-hint">○ 2000–03 &nbsp; ● 2019–22</span></figcaption>
+            <div class="chart" data-static="nitrogen"></div>
+          </figure>
+          <figure class="viz-card">
+            <figcaption><span class="fig-title">Maize yield, tonnes per hectare</span>
+              <span class="fig-hint">○ 2000–03 &nbsp; ● 2019–22</span></figcaption>
+            <div class="chart" data-static="yield" data-no-table="1"></div>
+          </figure>
+        </div>
+        <p class="note">Source: FAOSTAT Fertilizers by Nutrient and Crops and livestock products. Across all country-years
+          the correlation between nitrogen use and maize yield is r = 0.33: a relationship, not proof of cause.</p>
+      </section>
+
+      <!-- ============================================================ 5. ACTION -->
+      <section class="chapter" id="action">
+        <p class="chapter-no">05 · What now</p>
+        <h2>Fix the store and open the border before buying from overseas</h2>
+        <div class="prose">
+          <p>
+            For each country and crop we scored the three leaks against a threshold and kept the biggest one. In
+            Kenya and Ethiopia the store comes first. In Tanzania and Uganda it is the field. The border is the top
+            leak for 12 of the 50 country-crop pairs, rice above all.
+          </p>
+        </div>
+        <figure class="viz-card wide">
+          <figcaption><span class="fig-title">Number of crops per country by their biggest leak</span>
+            <span class="fig-hint"><i class="key" style="background:#2E8B57"></i>Field &nbsp; <i class="key" style="background:#1982C4"></i>Border &nbsp; <i class="key" style="background:#C98B2B"></i>Store</span></figcaption>
+          <div class="chart" data-static="leaks"></div>
+          <p class="source">Thresholds: field = yield gap &gt; 50% vs the best East African country, store = loss &gt; 10% of supply,
+            border = imports &gt; 30% of supply. Source: own scoring on FAOSTAT data, 2000–2024 averages. Crops a country neither grows nor eats are left out.</p>
+        </figure>
+
+        <div class="fixes">
+          <div class="fix store"><p class="who">NFRA · Tanzania</p><h3>Fix the store</h3>
+            <p>Hermetic bags, drying and silos where losses are highest: bananas (21.5% lost) and maize (12.2%).
+              Every tonne saved is a tonne that can be sold to a neighbour.</p></div>
+          <div class="fix border"><p class="who">EAC Secretariat</p><h3>Open the corridors</h3>
+            <p>Cut the non-tariff barriers on maize, sorghum and rice so surplus regions supply deficit neighbours
+              before anyone buys from overseas.</p></div>
+          <div class="fix kenya"><p class="who">NCPB · Kenya</p><h3>Buy regional</h3>
+            <p>Store is Kenya's own top leak: dry and store better at home, then source maize from Tanzania's
+              surplus instead of the world market.</p></div>
+        </div>
+      </section>
+
+      <!-- ======================================================= EXPLORE (LIVE) -->
+      <section class="chapter explore" id="explore">
+        <p class="chapter-no">Explore it yourself</p>
+        <h2>The live dashboard</h2>
+        <div class="prose">
+          <p>
+            Every chart above comes from the Qlik Cloud dashboard behind this story. Load the live version to filter
+            by country, crop or year. It runs in Qlik Cloud, so it asks you to sign in with a Qlik account
+            that can open the app.
+          </p>
+        </div>
+        <div id="live" class="live">
+          <div class="live-start">
+            <button id="load-live" class="btn">Load the live charts (Qlik sign-in)</button>
+            <p id="live-status" class="note"></p>
+          </div>
+          <div class="live-body">
+            <div class="selections-inner">
+              <span class="label">One country:</span>
+              <div class="country-buttons" role="group" aria-label="Select a country">
+                <button data-country="Ethiopia" style="--c:#6A4C93">Ethiopia</button>
+                <button data-country="Kenya" style="--c:#1982C4">Kenya</button>
+                <button data-country="Tanzania" style="--c:#8AC926">Tanzania</button>
+                <button data-country="Uganda" style="--c:#FF924C">Uganda</button>
+                <button data-clear class="ghost">Show all</button>
+              </div>
+              <div class="viz viz-selections" data-ui="analytics/selections"></div>
+            </div>
+            <div class="grid-2">
+              <figure class="viz-card"><div class="viz" data-chart="borderMaize"></div></figure>
+              <figure class="viz-card"><div class="viz" data-chart="actionLeaks"></div></figure>
+            </div>
+            <figure class="viz-card wide tall"><div class="viz" data-chart="borderMatrix"></div></figure>
+            <figure class="viz-card wide tall"><div class="viz" data-chart="actionMatrix"></div></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= METHODOLOGY -->
+      <section class="chapter method" id="method">
+        <h2>How we did this</h2>
+        <div class="prose small">
+          <p>
+            Data come from five FAOSTAT domains (crop production, food balances, food-security indicators,
+            fertilizer use and temperature change) for Ethiopia, Kenya, Tanzania and Uganda, modelled in Qlik
+            Cloud. Yields are production divided by area harvested. Loss shares compare losses to the food available
+            (production + imports). Undernourishment figures are three-year averages. The charts in the story are
+            drawn from numbers exported from that Qlik app; the live section shows the app itself.
+          </p>
+          <p>Limitations: FAO estimates losses with models where national data are missing (Tanzania's maize losses
+            are a near-constant 12% of production each year); trade data do not show which country Kenya's imports
+            came from; Ethiopia's crop and food-balance production figures differ.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Business Intelligence project, Thomas More · Data: FAOSTAT · Built with Qlik Cloud &amp; qlik-embed</p>
+    </footer>
+
+    <script src="js/data.js?v=5"></script>
+    <script src="js/charts.js?v=5"></script>
+    <script src="js/app.js?v=5"></script>
+  </body>
+</html>
