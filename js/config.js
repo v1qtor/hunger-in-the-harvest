@@ -25,10 +25,32 @@ window.QLIK_CONFIG = {
   theme: "breeze"
 };
 
-// Qlik Cloud has no anonymous viewing on this tenant, so live charts always need a sign-in.
-// To keep the story readable for everyone, qlik-embed is only loaded after the reader
-// clicks "Load the live charts" (remembered for this browser tab, so the OAuth round trip
-// lands back on a page that loads them again).
+// Two ways to load the live charts:
+//  1. "m2m": /api/qlik-token (Vercel function, OAuth M2M impersonation) hands out a token for a
+//     view-only reader user, so readers need no Qlik account.
+//  2. "spa": fallback when that endpoint is not there (local server) or not configured: the
+//     reader signs in with their own Qlik account (OAuth single-page app client above).
+window.getQlikToken = async function () {
+  const r = await fetch("/api/qlik-token", { cache: "no-store" });
+  if (!r.ok) throw new Error("token " + r.status);
+  return (await r.json()).accessToken;
+};
+
+window.detectQlikMode = async function () {
+  const cfg = window.QLIK_CONFIG;
+  if (cfg.mode) return cfg.mode;
+  try {
+    const r = await fetch("/api/qlik-token", { cache: "no-store" });
+    const body = r.ok ? await r.json() : null;
+    if (body && body.accessToken) { cfg.m2mClientId = body.clientId; cfg.mode = "m2m"; }
+    else cfg.mode = "spa";
+  } catch (e) { cfg.mode = "spa"; }
+  return cfg.mode;
+};
+
+// qlik-embed is only loaded when the live section is used, so the story itself never waits
+// on Qlik. In "spa" mode the choice is remembered for this tab, so the OAuth round trip
+// lands back on a page that loads the charts again.
 window.loadQlikEmbed = function () {
   const cfg = window.QLIK_CONFIG;
   if (cfg.loaded || window.location.protocol === "file:") return false;
@@ -38,10 +60,16 @@ window.loadQlikEmbed = function () {
   s.type = "application/javascript";
   s.src = "https://cdn.jsdelivr.net/npm/@qlik/embed-web-components@1/dist/index.min.js";
   s.dataset.host = cfg.host;
-  s.dataset.clientId = cfg.clientId;
-  s.dataset.redirectUri = cfg.redirectUri;
-  s.dataset.autoRedirect = "true";
-  s.dataset.accessTokenStorage = "session";
+  if (cfg.mode === "m2m") {
+    s.dataset.authType = "Oauth2";
+    s.dataset.clientId = cfg.m2mClientId;
+    s.dataset.getAccessToken = "getQlikToken";
+  } else {
+    s.dataset.clientId = cfg.clientId;
+    s.dataset.redirectUri = cfg.redirectUri;
+    s.dataset.autoRedirect = "true";
+    s.dataset.accessTokenStorage = "session";
+  }
   document.head.appendChild(s);
   return true;
 };

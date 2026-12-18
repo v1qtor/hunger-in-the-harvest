@@ -23,11 +23,14 @@ function startLive() {
     liveStatus.textContent = "Open the page through a web server (npm start) to load the live charts.";
     return;
   }
-  sessionStorage.setItem("qlikLive", "1");
+  const m2m = cfg.mode === "m2m";
+  if (!m2m) sessionStorage.setItem("qlikLive", "1");
   window.loadQlikEmbed();
   live.classList.add("on");
   liveBtn.hidden = true;
-  liveStatus.textContent = "Connecting to Qlik Cloud. Sign in when Qlik asks; the charts appear below.";
+  liveStatus.textContent = m2m
+    ? "Loading the live charts from Qlik Cloud…"
+    : "Connecting to Qlik Cloud. Sign in when Qlik asks; the charts appear below.";
   live.querySelectorAll(".viz[data-chart], .viz[data-ui]").forEach((slot) => {
     if (slot.querySelector("qlik-embed")) return;
     const key = slot.dataset.chart;
@@ -41,8 +44,20 @@ function startLive() {
   });
 }
 liveBtn.addEventListener("click", startLive);
-// Back from the Qlik sign-in page: carry on where the reader left off.
-if (sessionStorage.getItem("qlikLive") === "1") startLive();
+
+// No sign-in needed (token endpoint works): load the live charts as the reader nears them.
+// Otherwise keep the sign-in button, and resume after the Qlik sign-in round trip.
+window.detectQlikMode().then((mode) => {
+  if (mode === "m2m") {
+    liveBtn.textContent = "Load the live charts";
+    document.querySelector(".needs-signin")?.remove();
+    new IntersectionObserver((entries, obs) => {
+      if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); startLive(); }
+    }, { rootMargin: "400px 0px" }).observe(live);
+  } else if (sessionStorage.getItem("qlikLive") === "1") {
+    startLive();
+  }
+});
 
 // ---- 2. Country buttons -> Qlik selection (ref API) ----------------------------------
 async function getDoc() {
