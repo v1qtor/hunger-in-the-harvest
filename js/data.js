@@ -23,7 +23,7 @@ window.STORY_DATA = {
     window:   { from: 2015, to: 2023, tzLost: 7226000, keImport: 7329000 }
   },
 
-  // Loss % of supply and import dependency % per country, 2010–2023 (trade-corridor matrix)
+  // Loss % of supply and import dependency % per country, 2010–2023
   corridors: {
     countries: ["Ethiopia", "Kenya", "Tanzania", "Uganda"],
     rows: [
