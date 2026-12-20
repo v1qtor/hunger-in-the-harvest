@@ -17,7 +17,6 @@ window.QLIK_CONFIG = {
   // Live Qlik objects shown in the "Explore it yourself" section (data-chart="<key>").
   objects: {
     borderMaize:  "92833e02-5529-47cd-a8c2-4eeab8353ddc", // The Border: TZ maize lost vs KE maize imported (line)
-    borderMatrix: "aaf0917c-05b0-4dc2-abe5-15b210ee047d", // The Border: trade-corridor matrix (pivot)
     actionLeaks:  "6f9469fb-1002-4b73-abe3-c472ce80b7f6", // Action Plan: dominant leak per country (bar)
     actionMatrix: "af44992d-33ba-4c1e-9eb5-182a83fbf304"  // Action Plan: priority matrix (table)
   },
