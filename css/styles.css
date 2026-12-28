@@ -117,4 +117,8 @@ footer { text-align: center; padding: 3rem 2rem; font-family: var(--sans); font-
   .fixes { grid-template-columns: 1fr; }
   body { font-size: 17px; }
   .selections-bar { top: 44px; }
+  .selections-bar .label { display: none; }
+  .selections-inner { padding: .4rem .8rem; }
+  .country-buttons { flex-wrap: nowrap; overflow-x: auto; }
+  .country-buttons button { flex: none; padding: .35rem .6rem; font-size: .8rem; }
 }
