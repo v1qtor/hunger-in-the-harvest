@@ -1,7 +1,7 @@
 {
   "name": "hunger-in-the-harvest",
   "version": "0.1.0",
-  "description": "Data journalism page: The Hunger in the Harvest – East Africa, with embedded Qlik charts (qlik-embed, OAuth SPA)",
+  "description": "Data journalism page: The Hunger in the Harvest – East Africa, with embedded Qlik charts (qlik-embed, no sign-in)",
   "private": true,
   "scripts": {
     "start": "npx --yes http-server -p 8080 -a localhost -c-1"
