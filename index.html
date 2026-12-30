@@ -2,23 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>The Hunger in the Harvest – East Africa grows food it never eats</title>
     <meta name="description" content="Tanzania lost 7.23 million tonnes of maize after the harvest in 2015–2023; Kenya imported 7.33 million. A data story on where East Africa's food leaks away." />
     <meta property="og:title" content="The Hunger in the Harvest" />
     <meta property="og:description" content="East Africa grows food it never eats. Where the harvest leaks: in the field, in the store and at the border." />
+    <meta name="theme-color" content="#faf7f0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" />
-    <link rel="stylesheet" href="css/styles.css?v=15" />
+    <link rel="stylesheet" href="css/styles.css?v=16" />
+    <script>document.documentElement.classList.add("js");</script>
     <!-- All Qlik settings (tenant, OAuth client, app-id, object-ids) live in this one file -->
-    <script src="js/config.js?v=15"></script>
+    <script src="js/config.js?v=16"></script>
   </head>
 
   <body>
-    <div class="progress"><span id="progress-bar"></span></div>
+    <a class="skip" href="#hunger">Skip to the story</a>
+    <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
     <nav class="chapters" aria-label="Chapters">
       <a href="#top" class="brand">The Hunger in the Harvest</a>
-      <ul>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="chapter-list">Chapters</button>
+      <ul id="chapter-list">
         <li><a href="#hunger">Hunger</a></li>
         <li><a href="#store">The store</a></li>
         <li><a href="#border">The border</a></li>
@@ -30,7 +35,7 @@
     <!-- ================================================================== HERO -->
     <header class="hero" id="top">
       <p class="kicker">Data story · East Africa · 2000–2024</p>
-      <h1>East Africa grows food<br />it never eats</h1>
+      <h1>East Africa grows food <br />it never eats</h1>
 
       <div class="hook">
         <div class="hook-pair">
@@ -55,11 +60,11 @@
       <div class="selections-inner">
         <span class="label">Filter the charts:</span>
         <div class="country-buttons" role="group" aria-label="Filter the charts by one or more countries">
-          <button data-country="Ethiopia" aria-pressed="false" style="--c:#6A4C93">Ethiopia</button>
-          <button data-country="Kenya" aria-pressed="false" style="--c:#1982C4">Kenya</button>
-          <button data-country="Tanzania" aria-pressed="false" style="--c:#8AC926">Tanzania</button>
-          <button data-country="Uganda" aria-pressed="false" style="--c:#FF924C">Uganda</button>
-          <button data-clear class="ghost">Show all</button>
+          <button type="button" data-country="Ethiopia" aria-pressed="false" style="--c:#6A4C93">Ethiopia</button>
+          <button type="button" data-country="Kenya" aria-pressed="false" style="--c:#1776B2">Kenya</button>
+          <button type="button" data-country="Tanzania" aria-pressed="false" style="--c:#8AC926;--on:#1d2420">Tanzania</button>
+          <button type="button" data-country="Uganda" aria-pressed="false" style="--c:#FF924C;--on:#1d2420">Uganda</button>
+          <button type="button" data-clear class="ghost" aria-label="Show all countries">All</button>
         </div>
         <span class="other-filters" id="other-filters" aria-live="polite"></span>
       </div>
@@ -79,8 +84,9 @@
           </p>
         </div>
         <figure class="viz-card wide">
-          <figcaption>Each line is one country: Ethiopia purple, Kenya blue, Tanzania green, Uganda orange. Up means more people without enough to eat.</figcaption>
+          <figcaption><strong class="chart-title">People without enough to eat, in millions</strong>Each line is one country: Ethiopia purple, Kenya blue, Tanzania green, Uganda orange. Up means more people without enough to eat.</figcaption>
           <div class="viz" data-chart="hunger"></div>
+          <div class="years" aria-hidden="true"><span>2000</span><span>2024</span></div>
           <p class="source">Source: FAOSTAT, food security indicators. Three-year averages, shown on the middle year.</p>
         </figure>
         <p class="note">Part of the rise is population growth. The <em>share</em> of people affected rose in Kenya (19% to 35%)
@@ -103,7 +109,7 @@
           </aside>
         </div>
         <figure class="viz-card wide tall">
-          <figcaption>The bigger the block, the more tonnes of that crop were lost. Pick a country above to see its own losses.</figcaption>
+          <figcaption><strong class="chart-title">Tonnes of food lost after the harvest, per crop, 2010–2023</strong>The bigger the block, the more tonnes of that crop were lost. Pick a country above to see its own losses.</figcaption>
           <div class="viz" data-chart="store"></div>
           <p class="source">Source: FAOSTAT, food balances, 2010–2023 added up. Losses between harvest and shop (FAO estimates).</p>
         </figure>
@@ -127,8 +133,9 @@
           </p>
         </div>
         <figure class="viz-card wide">
-          <figcaption>The blue-green line is what Tanzania lost, the orange line what Kenya bought abroad. Added up from 2015 to 2023, they are almost equal.</figcaption>
+          <figcaption><strong class="chart-title">Maize lost in Tanzania and imported by Kenya, tonnes per year</strong>The blue-green line is what Tanzania lost, the orange line what Kenya bought abroad. Added up from 2015 to 2023, they are almost equal.</figcaption>
           <div class="viz" data-chart="maize"></div>
+          <div class="years" aria-hidden="true"><span>2010</span><span>2023</span></div>
           <p class="source">Source: FAOSTAT, food balances. This chart always compares Tanzania and Kenya, whatever country you pick.</p>
         </figure>
       </section>
@@ -145,7 +152,7 @@
           </p>
         </div>
         <figure class="viz-card wide">
-          <figcaption>Each dot is one country in one year. Further right means more fertilizer (nitrogen) per hectare, higher up means more maize per hectare.</figcaption>
+          <figcaption><strong class="chart-title">Nitrogen use and maize harvest per hectare, 2000–2024</strong>Each dot is one country in one year: Ethiopia purple, Kenya blue, Tanzania green, Uganda orange. Further right means more fertilizer (nitrogen) per hectare, higher up means more maize per hectare.</figcaption>
           <div class="viz" data-chart="field"></div>
           <p class="source">Source: FAOSTAT, 2000–2024. The chart shows two things side by side; it does not prove that one causes the other.</p>
         </figure>
@@ -165,7 +172,7 @@
           </p>
         </div>
         <figure class="viz-card wide">
-          <figcaption>Each bar is one country, split by the worst leak per crop. From bottom to top: border, field, store.</figcaption>
+          <figcaption><strong class="chart-title">Number of crops per country, by worst leak</strong>Each bar is one country, split by the worst leak per crop. From bottom to top: border, field, store.</figcaption>
           <div class="viz" data-chart="leaks"></div>
           <p class="source">Source: own calculation on FAOSTAT data. See “How we did this” for the method.</p>
         </figure>
@@ -211,6 +218,6 @@
       <p>Business Intelligence project, Thomas More · Data: FAOSTAT · Built with Qlik Cloud &amp; qlik-embed</p>
     </footer>
 
-    <script src="js/app.js?v=15"></script>
+    <script src="js/app.js?v=16"></script>
   </body>
 </html>

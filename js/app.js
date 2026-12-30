@@ -3,7 +3,7 @@
 //  1. live Qlik charts, one per chapter, loaded as the reader gets near them
 //  2. one filter bar for all charts, kept in step with clicks inside the charts
 //  3. backup: if Qlik cannot be reached, a picture of each chart is shown instead
-//  4. small reading aids: progress bar, active chapter
+//  4. small reading aids: chapter menu, progress bar, active chapter
 // =====================================================================================
 const cfg = window.QLIK_CONFIG;
 const slots = [...document.querySelectorAll(".viz[data-chart]")];
@@ -65,6 +65,32 @@ async function startLive() {
   return doc;
 }
 
+// Make the dashboard's own charts fit the screen. Soft patches only last for this reader's
+// session; the chart in the dashboard is never changed.
+const narrow = window.matchMedia("(max-width: 819px)");
+const patch = (path, value) => ({ qOp: "Replace", qPath: path, qValue: JSON.stringify(value) });
+const ALL_YEARS = [patch("/dimensionAxis/axisDisplayMode", "custom"), patch("/dimensionAxis/maxVisibleItems", 30)];
+const NO_TITLE = [patch("/showTitles", false)]; // Qlik cuts long titles off; the page shows its own
+// Below about 800px Qlik drops the year labels, so the page writes the first and last year itself.
+const NO_YEARS = [patch("/dimensionAxis/show", "none"), patch("/legend/show", false)];
+const FIT = {
+  hunger: { always: ALL_YEARS, narrow: [...NO_TITLE, ...NO_YEARS] },
+  maize: { always: ALL_YEARS, narrow: [...NO_TITLE, ...NO_YEARS] },
+  store: { always: [], narrow: [...NO_TITLE, patch("/labels/auto", false), patch("/labels/overlay", false)] },
+  field: { always: [], narrow: NO_TITLE },
+  leaks: { always: [], narrow: NO_TITLE }
+};
+async function fitCharts(doc) {
+  const small = narrow.matches;
+  await Promise.all(Object.entries(FIT).map(async ([key, fit]) => {
+    const obj = await doc.getObject(cfg.objects[key]);
+    await obj.clearSoftPatches();
+    const patches = [...fit.always, ...(small ? fit.narrow : [])];
+    if (patches.length) await obj.applyPatches(patches, true);
+  }));
+  document.body.classList.toggle("compact", small);
+}
+
 // ---- 2. Filter bar <-> Qlik selections -------------------------------------------------
 async function watchSelections(doc) {
   const obj = await doc.createSessionObject({ qInfo: { qType: "CurrentSelections" }, qSelectionObjectDef: {} });
@@ -77,6 +103,7 @@ async function watchSelections(doc) {
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on);
     });
+    document.body.classList.toggle("year-filter", list.some((s) => s.qField === "Year"));
     const names = { CropName: "Crop", Year: "Year" };
     otherFilters.textContent = list.filter((s) => s.qField !== "CountryName")
       .map((s) => `${names[s.qField] || "Also filtered"}: ${s.qSelected}`).join(" · ");
@@ -101,6 +128,10 @@ slots.forEach((s) => { s.innerHTML = '<p class="loading">Loading the chart…</p
 withTimeout(startLive(), 25000).then(async (doc) => {
   qlikDoc = doc;
   await watchSelections(doc);
+  // If fitting fails the charts still work, only less neatly, so it must not trigger the backup.
+  const fit = () => fitCharts(doc).catch((err) => console.warn("Could not fit the charts:", err.message));
+  await fit();
+  narrow.addEventListener("change", fit);
   filterBar.hidden = false;
   const near = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { near.unobserve(e.target); mountLive(e.target); }
@@ -115,11 +146,26 @@ withTimeout(startLive(), 25000).then(async (doc) => {
     img.src = `img/${s.dataset.chart}.png`;
     img.alt = ALT[s.dataset.chart];
     s.classList.add("backup");
+    if (narrow.matches) s.tabIndex = 0; // on phones the picture slides sideways, also with the arrow keys
     s.replaceChildren(img);
   });
 });
 
 // ---- 4. Reading aids -----------------------------------------------------------------
+const menuBtn = document.querySelector(".menu-btn");
+const menu = document.getElementById("chapter-list");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+}
+menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+document.addEventListener("click", (e) => {
+  if (!menuBtn.contains(e.target)) setMenu(false); // a chapter link or a tap outside closes it
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+});
+
 const bar = document.getElementById("progress-bar");
 const links = [...document.querySelectorAll(".chapters a[href^='#']")];
 window.addEventListener("scroll", () => {
@@ -129,11 +175,15 @@ window.addEventListener("scroll", () => {
   document.querySelectorAll(".chapter[id]").forEach((s) => {
     if (s.getBoundingClientRect().top < 160) current = s.id;
   });
-  links.forEach((a) => a.classList.toggle("current", a.getAttribute("href") === "#" + current));
+  links.forEach((a) => {
+    const on = a.getAttribute("href") === "#" + current;
+    a.classList.toggle("current", on);
+    if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
 }, { passive: true });
 
 // Fade chapters in as they enter the viewport
 const reveal = new IntersectionObserver((entries) => {
   entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible"));
-}, { threshold: 0.12 });
+}, { rootMargin: "0px 0px -80px 0px" });
 document.querySelectorAll(".chapter").forEach((s) => reveal.observe(s));
