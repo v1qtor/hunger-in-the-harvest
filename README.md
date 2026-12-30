@@ -23,6 +23,18 @@ imported 7.33 million tonnes. This compares volumes; it does not claim every los
 npm start   # http://localhost:8080 (shows the pictures: live charts only work on Vercel)
 ```
 
+## Why the live charts only work on the website
+
+The live charts work for everyone who opens https://hunger-in-the-harvest.vercel.app, without a Qlik account.
+A copy of the page (opened from the zip, or run on localhost) shows pictures of the same charts instead:
+
+1. **The access token comes from the server.** The page asks `/api/qlik-token` for it. That function runs on Vercel,
+   where the client secret is stored. A copy has no such function, and the secret is deliberately not in the code or the zip.
+2. **Qlik only trusts the website's address.** The OAuth client lists `https://hunger-in-the-harvest.vercel.app` as its
+   only allowed origin, so the charts are meant to load only there.
+
+This is a security choice: anyone can read the code, but not reuse the Qlik access on another site.
+
 ## Qlik setup
 
 - A **Web** OAuth client with *M2M* and *M2M user impersonation* on, consent method **Trusted**,
