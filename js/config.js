@@ -23,9 +23,11 @@ window.QLIK_CONFIG = {
 };
 
 // /api/qlik-token (Vercel function, OAuth M2M impersonation) hands out a token for a view-only
-// reader user, so readers need no Qlik account.
+// reader user, so readers need no Qlik account. A copy on localhost has no such function, so it asks
+// the published website.
+const TOKEN_URL = (location.hostname === "localhost" ? "https://hunger-in-the-harvest.vercel.app" : "") + "/api/qlik-token";
 window.getQlikToken = async function () {
-  const r = await fetch("/api/qlik-token", { cache: "no-store" });
+  const r = await fetch(TOKEN_URL, { cache: "no-store" });
   if (!r.ok) throw new Error("token " + r.status);
   const body = await r.json();
   window.QLIK_CONFIG.oauthClientId = body.clientId;

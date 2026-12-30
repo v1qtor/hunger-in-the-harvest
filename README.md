@@ -17,28 +17,34 @@ imported 7.33 million tonnes. This compares volumes; it does not claim every los
 - If Qlik cannot be reached, `js/app.js` shows pictures of the same charts from `img/` and hides the filter.
 - All Qlik settings and chart ids live in `js/config.js`.
 
-## Run locally
+## Run locally with live charts
+
+You need [Node.js](https://nodejs.org) and an internet connection. In this folder:
 
 ```sh
-npm start   # http://localhost:8080 (shows the pictures: live charts only work on Vercel)
+npm start
 ```
 
-## Why the live charts only work on the website
+Then open **http://localhost:8080** (exactly this address: `127.0.0.1` or another port will not work).
+If you open `index.html` by double-clicking it, or if Qlik cannot be reached, you see pictures of the same charts.
 
-The live charts work for everyone who opens https://hunger-in-the-harvest.vercel.app, without a Qlik account.
-A copy of the page (opened from the zip, or run on localhost) shows pictures of the same charts instead:
+## Who gets the live charts, and why
 
-1. **The access token comes from the server.** The page asks `/api/qlik-token` for it. That function runs on Vercel,
-   where the client secret is stored. A copy has no such function, and the secret is deliberately not in the code or the zip.
-2. **Qlik only trusts the website's address.** The OAuth client lists `https://hunger-in-the-harvest.vercel.app` as its
-   only allowed origin, so the charts are meant to load only there.
+Live charts need two things: an access token, and an address that Qlik trusts.
 
-This is a security choice: anyone can read the code, but not reuse the Qlik access on another site.
+1. **The token comes from the server.** The page asks `/api/qlik-token`, a function on Vercel where the client secret
+   is stored. A local copy asks the same function on the published website. The secret is not in the code or the zip.
+2. **Two addresses are trusted**, both in the function and in the Qlik OAuth client: the website, and
+   `http://localhost:8080` so that this project can be run and assessed locally.
+
+Known trade-off: "localhost" means any computer, so anyone who runs a page on that address can use the same reader.
+That is acceptable here because the reader can only view and all data is public FAOSTAT data.
 
 ## Qlik setup
 
 - A **Web** OAuth client with *M2M* and *M2M user impersonation* on, consent method **Trusted**,
-  scope `user_default`, allowed origin `https://hunger-in-the-harvest.vercel.app`.
+  scope `user_default`, allowed origins
+  `https://hunger-in-the-harvest.vercel.app` and `http://localhost:8080`.
 - A reader user with subject `hunger-reader`, with only **Can view** on the shared space
   "Hunger in the Harvest – public" that holds the app.
 - The website can only read **public** sheets. The charts come from Hunger, Action Plan, The Store (website copy),

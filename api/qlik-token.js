@@ -12,6 +12,7 @@
 //  Every token acts as that one reader user, so that user must only have "Can view"
 //  on the space that holds the app, and nothing else.
 // =====================================================================================
+const LOCAL_COPY = "http://localhost:8080";
 let cache = { token: null, expires: 0 };
 
 module.exports = async (req, res) => {
@@ -22,10 +23,15 @@ module.exports = async (req, res) => {
     return res.status(503).json({ error: "Live charts without sign-in are not configured." });
   }
 
-  // Only hand tokens to this site's own pages (a browser always sends Origin or Referer here).
-  const from = req.headers.origin || req.headers.referer || "";
+  // Only hand tokens to this site's own pages and to a local copy started with "npm start"
+  // (a browser always sends Origin or Referer here). Compare the whole address, not just its start.
+  let from = "";
+  try { from = new URL(req.headers.origin || req.headers.referer).origin; } catch { /* no valid address */ }
   const host = req.headers["x-forwarded-host"] || req.headers.host;
-  if (!from.startsWith(`https://${host}`) && !from.startsWith("http://localhost")) {
+  res.setHeader("Vary", "Origin");
+  if (from === LOCAL_COPY) {
+    res.setHeader("Access-Control-Allow-Origin", LOCAL_COPY); // lets the local page read the answer
+  } else if (from !== `https://${host}`) {
     return res.status(403).json({ error: "Forbidden" });
   }
 
