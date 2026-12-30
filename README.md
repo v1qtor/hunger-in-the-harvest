@@ -1,5 +1,7 @@
 # The Hunger in the Harvest
 
+**Live website: https://hunger-in-the-harvest.vercel.app**
+
 A data story on where East Africa's food leaks away (in the field, in the store and at the border) for
 Ethiopia, Kenya, Tanzania and Uganda, 2000–2024. Business Intelligence project, Thomas More.
 
@@ -19,14 +21,32 @@ imported 7.33 million tonnes. This compares volumes; it does not claim every los
 
 ## Run locally with live charts
 
-You need [Node.js](https://nodejs.org) and an internet connection. In this folder:
+The quickest way to see the project is the live website: https://hunger-in-the-harvest.vercel.app
 
-```sh
-npm start
-```
+To run it on your own computer you need an internet connection and [Node.js](https://nodejs.org) (the LTS version;
+npm comes with it). There is nothing else to install, and no Qlik account or password is needed.
 
-Then open **http://localhost:8080** (exactly this address: `127.0.0.1` or another port will not work).
-If you open `index.html` by double-clicking it, or if Qlik cannot be reached, you see pictures of the same charts.
+1. Unzip the project.
+2. Open a terminal in the `HungerInTheHarvest` folder, the one that contains `index.html` and `package.json`.
+   On Windows: open the folder in File Explorer, type `cmd` in the address bar and press Enter.
+3. Run:
+
+   ```sh
+   npm start
+   ```
+
+   The first time, npm downloads a small web server (`http-server`), which can take a moment.
+4. Open **http://localhost:8080** in your browser. The live charts appear after a few seconds.
+5. To stop, press `Ctrl + C` in the terminal.
+
+**How to tell that the charts are live:** a bar with country buttons appears below the menu, and the charts react to it.
+
+| Problem | Solution |
+|---|---|
+| Pictures instead of live charts | Use exactly `http://localhost:8080`, not `127.0.0.1`, another port or a double-click on `index.html`. Check the internet connection and refresh. |
+| `npm` is not recognised | Install Node.js, then open a new terminal. |
+| "Running scripts is disabled on this system" | PowerShell blocks npm. Use Command Prompt (`cmd`) as in step 2. |
+| "Address already in use" (`EADDRINUSE`) | Another program uses port 8080. Close it and run `npm start` again. |
 
 ## Who gets the live charts, and why
 
